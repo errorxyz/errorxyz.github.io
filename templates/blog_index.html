@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing · Gaurav Jain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0A0A0F;
+      --surface: #13131F;
+      --border: #1E1E30;
+      --accent: #5B9CF6;
+      --accent-dim: rgba(91,156,246,0.12);
+      --text: #E8E8F0;
+      --text-muted: #7070A0;
+      --text-subtle: #404060;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 15px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 48px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--mono); font-size: 13px;
+      color: var(--accent); letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 12px;
+      color: var(--text-muted); text-decoration: none;
+      letter-spacing: 0.06em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 140px 48px 96px; }
+    .page-label {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.12em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .page-title {
+      font-family: var(--mono);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700; color: var(--text);
+      letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .page-sub {
+      color: var(--text-muted); font-size: 14px;
+      max-width: 480px; margin-bottom: 64px; line-height: 1.7;
+    }
+
+    .post-list { display: flex; flex-direction: column; }
+    .post-row {
+      display: block; text-decoration: none;
+      padding: 32px 0; border-bottom: 1px solid var(--border);
+      transition: padding-left 0.2s;
+    }
+    .post-row:hover { padding-left: 8px; }
+    .post-row:first-child { padding-top: 0; }
+    .post-row-meta {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .post-row-date {
+      font-family: var(--mono); font-size: 11px;
+      color: var(--text-subtle); letter-spacing: 0.05em;
+    }
+    .post-row-tag {
+      font-family: var(--mono); font-size: 10px;
+      color: var(--accent); background: var(--accent-dim);
+      border: 1px solid rgba(91,156,246,0.25);
+      padding: 2px 8px; border-radius: 2px; letter-spacing: 0.05em;
+    }
+    .post-row-title {
+      font-family: var(--mono); font-size: 1.15rem;
+      font-weight: 600; color: var(--text);
+      margin-bottom: 8px; letter-spacing: -0.01em;
+      transition: color 0.2s;
+    }
+    .post-row:hover .post-row-title { color: var(--accent); }
+    .post-row-desc {
+      font-size: 13.5px; color: var(--text-muted); line-height: 1.65;
+      max-width: 600px;
+    }
+
+    .empty-state {
+      font-family: var(--mono); font-size: 13px;
+      color: var(--text-subtle); padding: 48px 0;
+      border: 1px dashed var(--border); border-radius: 4px;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      nav { padding: 16px 24px; }
+      .wrap { padding: 120px 24px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">gj@portfolio:~$</a>
+  <ul class="nav-links">
+    <li><a href="/#experience">experience</a></li>
+    <li><a href="/#projects">projects</a></li>
+    <li><a href="/blog.html" class="active">writing</a></li>
+    <li><a href="/#contact">contact</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <p class="page-label">// writing</p>
+  <h1 class="page-title">notes & writeups</h1>
+  <p class="page-sub">Technical breakdowns of vulnerabilities, protocol internals, and whatever else I'm deep in at the moment.</p>
+
+  <div class="post-list">
+    {{post_list_html}}
+  </div>
+</div>
+
+</body>
+</html>

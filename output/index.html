@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Gaurav Jain is a software engineer working across infrastructure, observability, and security." />
+  <title>Gaurav Jain — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #fafafa; --surface: #ffffff; --text: #09090b; --muted: #475569;
+      --quiet: #64748b; --border: #e4e4e7; --accent: #2563eb; --accent-soft: #eff6ff;
+      --display: "Space Grotesk", sans-serif; --body: "Archivo", sans-serif; --content: 1120px;
+    }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: .7rem 1rem; background: var(--text); color: #fff; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
+    .site-header { border-bottom: 1px solid var(--border); background: rgba(250,250,250,.94); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
+    .nav { max-width: var(--content); margin: 0 auto; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { font: 600 1.05rem var(--display); text-decoration: none; letter-spacing: -.03em; }
+    .nav-links { display: flex; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero, .section, .contact, .site-footer { max-width: var(--content); margin: 0 auto; padding-left: 2rem; padding-right: 2rem; }
+    .hero { padding-top: clamp(6rem, 15vw, 11rem); padding-bottom: clamp(5rem, 12vw, 9rem); }
+    .eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--display); }
+    h1 { max-width: 780px; margin: 0; font-size: clamp(3rem, 8vw, 6.6rem); line-height: .98; letter-spacing: -.075em; }
+    .hero-intro { max-width: 650px; margin: 2rem 0 0; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.55; }
+    .hero-intro strong { color: var(--text); font-weight: 500; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: .65rem 1rem; border: 1px solid var(--text); text-decoration: none; font-weight: 600; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+    .button-primary { background: var(--text); color: #fff; }
+    .button-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .button-secondary { border-color: var(--border); color: var(--muted); }
+    .button-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .rule { border: 0; border-top: 1px solid var(--border); margin: 0; }
+    .section { padding-top: 6rem; padding-bottom: 6rem; }
+    .section-heading { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-bottom: 3rem; }
+    .section-heading h2 { max-width: 480px; margin: 0; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.05; letter-spacing: -.06em; }
+    .section-heading p:last-child { max-width: 520px; margin: .2rem 0 0; color: var(--muted); }
+    .experience-list { border-top: 1px solid var(--border); }
+    .experience-item { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--border); }
+    .date { color: var(--quiet); font-size: .9rem; }
+    .role { margin: 0; font: 600 1.3rem var(--display); letter-spacing: -.03em; }
+    .company { margin: .2rem 0 1rem; color: var(--muted); }
+    .bullets { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .bullets li + li { margin-top: .5rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.2rem; }
+    .tag { padding: .25rem .55rem; background: var(--accent-soft); color: #1d4ed8; font-size: .78rem; }
+    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .work-card { min-height: 260px; padding: 2rem; background: var(--surface); display: flex; flex-direction: column; }
+    .work-card h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.04em; }
+    .work-card p { margin: 1rem 0 0; color: var(--muted); }
+    .work-card .tags { margin-top: auto; padding-top: 2rem; }
+    .skills-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+    .skills-layout > div:first-child h2 { max-width: 380px; margin: 0; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.05; letter-spacing: -.06em; }
+    .skills-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .skill-group h3 { margin: 0 0 .5rem; color: var(--accent); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+    .skill-group p { margin: 0; color: var(--muted); }
+    .education { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+    .education h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.05; letter-spacing: -.06em; }
+    .education-card { padding-top: .2rem; }
+    .education-card h3 { margin: 0; font-size: 1.3rem; }
+    .education-card p { margin: .25rem 0; color: var(--muted); }
+    .contact { padding-top: 5rem; padding-bottom: 6rem; }
+    .contact-panel { padding: clamp(2rem, 5vw, 4rem); background: var(--text); color: #fff; }
+    .contact-panel .eyebrow { color: #93c5fd; }
+    .contact-panel h2 { max-width: 650px; margin: 0; font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.06em; }
+    .contact-panel p { max-width: 560px; margin: 1.25rem 0 0; color: #cbd5e1; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
+    .contact-links a { color: #fff; text-underline-offset: 4px; }
+    .contact-links a:hover { color: #93c5fd; }
+    .site-footer { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; border-top: 1px solid var(--border); color: var(--quiet); font-size: .85rem; }
+    @media (max-width: 720px) {
+      .nav { padding-left: 1rem; padding-right: 1rem; }
+      .nav-links { gap: .8rem; }
+      .nav-links a[href="#skills"] { display: none; }
+      .hero, .section, .contact, .site-footer { padding-left: 1rem; padding-right: 1rem; }
+      .section-heading, .skills-layout, .education { grid-template-columns: 1fr; gap: 1rem; }
+      .experience-item { grid-template-columns: 1fr; gap: .4rem; }
+      .work-grid, .skills-list { grid-template-columns: 1fr; }
+      .site-footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="/">Gaurav Jain</a>
+      <ul class="nav-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="/blog.html">Writing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="intro-title">
+      <p class="eyebrow">Software engineer · infrastructure · security</p>
+      <!-- <h1 id="intro-title">Software engineer working across infrastructure, observability, and security.</h1> -->
+      <p class="hero-intro">I’m <strong>Gaurav Jain</strong>. I currently work as a Software Engineer at Hewlett Packard Enterprise, with experience in cloud infrastructure, monitoring, and network security.</p>
+      <div class="hero-actions"><a class="button button-primary" href="mailto:gjain1563@gmail.com">Get in touch</a><a class="button button-secondary" href="#experience">View experience</a></div>
+    </section>
+    <hr class="rule" />
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><p class="eyebrow">Experience</p><div><h2 id="experience-title">Infrastructure, observability, and network security.</h2></div></div>
+      <div class="experience-list">
+        <article class="experience-item"><div class="date">Feb 2025 — present<br />Bangalore</div><div><h3 class="role">Software Engineer</h3><p class="company">Hewlett Packard Enterprise</p><ul class="bullets"><li>Built a centralised System Resource Monitoring utility for real-time metric collection, visualisation, and prediction across a network of servers.</li><li>Automated deployment of Wiz Kubernetes Connectors with Spinnaker pipelines, reducing manual deployment effort.</li><li>Developed reusable OpenTofu infrastructure modules for Wiz Resource Tagging Rules, improving infrastructure consistency.</li></ul><div class="tags"><span class="tag">Nagios</span><span class="tag">Grafana</span><span class="tag">Terraform / OpenTofu</span><span class="tag">Kubernetes</span><span class="tag">Docker</span></div></div></article>
+        <article class="experience-item"><div class="date">Jun 2024 — Aug 2024<br />Remote</div><div><h3 class="role">Google Summer of Code Contributor</h3><p class="company">mitmproxy · project report ranked #2 on Hacker News</p><ul class="bullets"><li>Resolved key issues in HTTP/3 QUIC proxying, increasing HTTP/3 interception coverage by approximately 30%.</li><li>Added DNS-over-TCP support for large responses and custom name server resolution.</li><li>Implemented Encrypted Client Hello key stripping via HTTPS record parsing, enabling interception of approximately 10% more encrypted traffic.</li></ul><div class="tags"><span class="tag">Python</span><span class="tag">Rust</span><span class="tag">HTTP/3</span><span class="tag">QUIC</span><span class="tag">DNS</span></div></div></article>
+      </div>
+    </section>
+    <hr class="rule" />
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><p class="eyebrow">Selected work</p><div><h2 id="work-title">Selected projects.</h2><p>Projects developed for retail operations and open-source security research.</p></div></div>
+      <div class="work-grid">
+        <article class="work-card"><h3>Tile &amp; Sanitaryware Retail Management System</h3><p>Built a retail management system for showroom product catalogs, inventory tracking, and sales quotations. Iterated from direct user feedback and automated repetitive workflows, saving an estimated 60 hours of manual work per month.</p><div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Jinja2</span><span class="tag">Product management</span></div></article>
+        <article class="work-card"><h3>Metasploit Framework</h3><p>Crafted an exploit module for Apache Commons Text RCE (CVE-2022-42889, CVSS 9.8) and enhanced modules for ManageEngine ServiceDesk Plus and Endpoint Central RCE vulnerabilities.</p><div class="tags"><span class="tag">Ruby</span><span class="tag">Java</span><span class="tag">Docker</span><span class="tag">Cybersecurity</span></div></article>
+      </div>
+    </section>
+    <hr class="rule" />
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="skills-layout"><div><p class="eyebrow">Technical skills</p><h2 id="skills-title">Languages, infrastructure, and security tools.</h2></div><div class="skills-list"><div class="skill-group"><h3>Languages</h3><p>Python, Rust, Java, Ruby, C/C++, SQL</p></div><div class="skill-group"><h3>Infrastructure</h3><p>Docker, Kubernetes, Linux, AWS, Terraform / OpenTofu, Git, Jenkins</p></div><div class="skill-group"><h3>Observability</h3><p>Nagios, Grafana, InfluxDB</p></div><div class="skill-group"><h3>Focus areas</h3><p>Network protocols, open source, cybersecurity, infrastructure automation</p></div></div></div>
+    </section>
+    <hr class="rule" />
+    <section class="section education" aria-labelledby="education-title"><div><p class="eyebrow">Education</p><h2 id="education-title">Education.</h2></div><div class="education-card"><h3>Indian Institute of Information Technology Kottayam</h3><p>B.Tech, Computer Science Engineering · Nov 2022 — Apr 2026</p><p>Grade: 8.6 / 10.0</p></div></section>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-panel"><p class="eyebrow">Contact</p><h2 id="contact-title">Get in touch.</h2><p>For software engineering, infrastructure, or security-related opportunities.</p><div class="contact-links"><a href="mailto:gjain1563@gmail.com">gjain1563@gmail.com</a><a href="tel:+919176663163">+91 91766 63163</a></div></div></section>
+  </main>
+  <footer class="site-footer"><span>Gaurav Jain · India</span><span>Software engineer</span></footer>
+</body>
+</html>
+
